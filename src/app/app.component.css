@@ -1,0 +1,83 @@
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+}
+h1 {
+  font-weight: 400;
+  font-size: 2rem;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+input,
+select {
+  border: 0;
+  border-bottom: 1px solid #8a5a2b;
+  background: none;
+  padding: 0.5rem 0;
+  font: inherit;
+}
+input {
+  flex: 1;
+  min-width: 160px;
+}
+.rooms {
+  display: flex;
+  gap: 1.2rem;
+  margin: 1rem 0;
+}
+.rooms button {
+  border: 0;
+  background: none;
+  padding: 0.2rem 0;
+  font: inherit;
+  color: #7d6b56;
+  cursor: pointer;
+}
+.rooms button.on {
+  color: #2b241c;
+  border-bottom: 2px solid #8a5a2b;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+li {
+  display: grid;
+  grid-template-columns: 1fr 5rem 4rem 5rem;
+  align-items: center;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid #e6ddd0;
+}
+.name {
+  font-size: 1.15rem;
+}
+.room {
+  color: #7d6b56;
+}
+li button {
+  justify-self: end;
+  border: 1px solid #8a5a2b;
+  background: none;
+  color: #8a5a2b;
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+li button[aria-pressed="true"] {
+  background: #8a5a2b;
+  color: #fff;
+}
+@media (max-width: 460px) {
+  li {
+    grid-template-columns: 1fr 3.5rem 4.5rem;
+  }
+  .room {
+    display: none;
+  }
+}

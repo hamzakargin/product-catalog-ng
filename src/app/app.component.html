@@ -1,0 +1,45 @@
+<main>
+  <h1>Catalog</h1>
+  <div class="filters">
+    <input
+      #search
+      type="search"
+      placeholder="Search products"
+      aria-label="Search products"
+      (input)="catalog.search$.next(search.value)"
+    />
+    <select #sort aria-label="Sort" (change)="sortBy(sort.value)">
+      <option value="name">Name</option>
+      <option value="low">Price, low to high</option>
+      <option value="high">Price, high to low</option>
+    </select>
+  </div>
+  <div class="rooms">
+    @for (room of rooms; track room) {
+      <button [class.on]="(catalog.room$ | async) === room" (click)="catalog.room$.next(room)">
+        {{ room }}
+      </button>
+    }
+  </div>
+  @if (catalog.results$ | async; as products) {
+    <ul>
+      @for (product of products; track product.id) {
+        <li>
+          <span class="name">{{ product.name }}</span>
+          <span class="room">{{ product.room }}</span>
+          <span>{{ product.price | currency: 'USD' : 'symbol' : '1.0-0' }}</span>
+          <button [attr.aria-pressed]="saved.has(product.id)" (click)="toggle(product.id)">
+            {{ saved.has(product.id) ? 'Saved' : 'Save' }}
+          </button>
+        </li>
+      } @empty {
+        <li>No products match.</li>
+      }
+    </ul>
+    <p>
+      {{ products.length }} shown, <span id="saved">{{ saved.size }}</span> saved
+    </p>
+  } @else {
+    <p>Loading products…</p>
+  }
+</main>

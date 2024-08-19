@@ -1,0 +1,9 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f3ee;
+  color: #2b241c;
+  font-family: Georgia, "Times New Roman", serif;
+}
